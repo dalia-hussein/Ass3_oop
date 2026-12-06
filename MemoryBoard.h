@@ -1,5 +1,5 @@
 #pragma once
-#include "../BoardGame_Framework.h"
+#include "BoardGame_Framework.h"
 #include <vector>
 class MemoryBoard : public bgf::Board<char>
 {
