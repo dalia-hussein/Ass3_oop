@@ -14,13 +14,13 @@ void play_infinity() {
     bgf::GameEngine<char> engine(board, players, ui);
     engine.run();}
 
-// void play_memory() {
-//     auto board = std::make_shared<MemoryBoard>();
-//     auto ui = std::make_shared<bgf::ConsoleUI<char>>(3);
-//     auto players = ui->setup_players();
-//     bgf::GameEngine<char> engine(board, players, ui);
-//     engine.run();
-// }
+void play_memory() {
+    auto board = std::make_shared<MemoryBoard>();
+    auto ui = std::make_shared<MemoryConsoleUI>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
 
 int main() {
     while (true) {
@@ -37,7 +37,7 @@ int main() {
             continue;
         }
         if (choice == 0) break;
-        // else if (choice == 1) play_memory();
+        else if (choice == 1) play_memory();
         else if (choice == 2) play_infinity();
         else std::cout << "Invalid choice.\n";
     }
