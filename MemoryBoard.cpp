@@ -60,12 +60,9 @@ bool MemoryBoard::is_draw(const bgf::Player<char> &player) const
 std::vector<std::vector<char>> MemoryBoard::get_display_matrix() const
 {
     std::vector<std::vector<char>> display = board;
-    for (int i = 0; i < 3; i++)
-    {
-        for (int j = 0; j < 3; j++)
-        {
-            display[i][j] = ' ';
-        }
-    }
+    for (int i = 0; i < rows; i++)
+        for (int j = 0; j < columns; j++)
+            if (board[i][j] != ' ')
+                display[i][j] = '?';
     return display;
 }
