@@ -5,6 +5,7 @@
 #include "InfinityBoard.h"
 #include "InfinityUI.h"
 #include "MemoryBoard.h"   
+#include "MemoryUI.h"
       
 
 void play_infinity() {
@@ -19,8 +20,7 @@ void play_memory() {
     auto ui = std::make_shared<MemoryConsoleUI>();
     auto players = ui->setup_players();
     bgf::GameEngine<char> engine(board, players, ui);
-    engine.run();
-}
+    engine.run();}
 
 int main() {
     while (true) {

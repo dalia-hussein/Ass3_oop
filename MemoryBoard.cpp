@@ -57,8 +57,20 @@ bool MemoryBoard::is_draw(const bgf::Player<char> &player) const
     }
     return false;
 }
-std::vector<std::vector<char>> MemoryBoard::get_display_matrix() const
-{
+
+std::vector<bgf :: Move<char>> MemoryBoard::get_valid_moves(char symbol) const{
+    std::vector<bgf :: Move<char>> moves;
+    for(int i=0; i<rows; i++){
+        for(int j=0; j<columns; j++){
+            if(board[i][j]==' '){
+                moves.push_back(bgf::Move<char>(i, j, symbol));
+            }
+        }
+    }
+    return moves;
+}
+
+std::vector<std::vector<char>> MemoryBoard::get_display_matrix() const{
     std::vector<std::vector<char>> display = board;
     for (int i = 0; i < rows; i++)
         for (int j = 0; j < columns; j++)
