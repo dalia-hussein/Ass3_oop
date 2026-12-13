@@ -10,6 +10,26 @@
 #include "FiveUI.h"
 #include "WordBoard.h"
 #include "WordUI.h"
+#include "SUSBoard.h"
+#include "SUSUI.h"
+#include "FourInARowBoard.h"
+#include "FourInARowUI.h"
+
+void play_four_in_a_row() {
+    auto board = std::make_shared<FourInARowBoard>();
+    auto ui = std::make_shared<FourInARowUI>(board);
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
+void play_sus() {
+    auto board = std::make_shared<SUSBoard>();
+    auto ui = std::make_shared<SUSUI>(board);
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
       
 
 void play_infinity() {
@@ -48,6 +68,8 @@ int main() {
                   << "2. Infinity Tic-Tac-Toe\n"
                   << "3. Five Tic-Tac-Toe\n"
                   << "4. Word Tic-Tac-Toe\n"
+                  << "5. SUS\n"
+                  << "6. Four-in-a-row\n"
                   << "0. Exit\n> ";
         int choice;
         if (!(std::cin >> choice)) {
@@ -62,6 +84,8 @@ int main() {
         else if (choice == 2) play_infinity();
         else if (choice == 3) play_five();
         else if (choice == 4) play_word();
+        else if (choice == 5) play_sus();
+        else if (choice == 6) play_four_in_a_row();
         else std::cout << "Invalid choice.\n";
     }
     std::cout << "Goodbye!\n";
