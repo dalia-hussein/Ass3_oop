@@ -1,5 +1,4 @@
 #include "FourbyFourUI.h"
-#include "FourbyFourAI.h"
 #include <limits>
 FourbyFourUI::FourbyFourUI() : bgf::ConsoleUI<char>() {}
 std::array<std::shared_ptr<bgf::Player<char>>, 2> FourbyFourUI::setup_players()
@@ -9,26 +8,18 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> FourbyFourUI::setup_players()
     std::string name2 = this->prompt_player_name("Player 2");
     bgf::PlayerType type2 = this->prompt_player_type("Player 2");
     std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
-    if (type1 == bgf::PlayerType::RANDOM)
+    if (type1 == bgf::PlayerType::RANDOM || type1 == bgf::PlayerType::AI)
     {
         players[0] = std::make_shared<bgf::RandomPlayer<char>>(name1, 'X');
-    }
-    else if (type1 == bgf::PlayerType::AI)
-    {
-        players[0] = std::make_shared<FourbyFourAI>(name1, 'X');
     }
     else
     {
         players[0] = std::make_shared<bgf::Player<char>>(name1, 'X', type1);
     }
 
-    if (type2 == bgf::PlayerType::RANDOM)
+    if (type2 == bgf::PlayerType::RANDOM || type2 == bgf::PlayerType::AI)
     {
         players[1] = std::make_shared<bgf::RandomPlayer<char>>(name2, 'O');
-    }
-    else if (type2 == bgf::PlayerType::AI)
-    {
-        players[1] = std::make_shared<FourbyFourAI>(name2, 'O');
     }
     else
     {
