@@ -16,6 +16,8 @@
 #include "FourInARowUI.h"
 #include "FourbyFourBoard.h"
 #include "FourbyFourUI.h"
+#include "PyramidBoard.h"
+#include "PyramidUI.h"
 
 void play_four_in_a_row()
 {
@@ -80,6 +82,15 @@ void play_fourbyfour()
     engine.run();
 }
 
+void play_pyramid()
+{
+    auto board = std::make_shared<Pyramid>();
+    auto ui = std::make_shared<PyramidUI>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
 int main()
 {
     while (true)
@@ -92,6 +103,7 @@ int main()
                   << "5. SUS\n"
                   << "6. Four-in-a-row\n"
                   << "7. Four-by-Four\n"
+                  << "8. Pyramid\n"
                   << "0. Exit\n> ";
         int choice;
         if (!(std::cin >> choice))
@@ -119,6 +131,8 @@ int main()
             play_four_in_a_row();
         else if (choice == 7)
             play_fourbyfour();
+        else if (choice == 8)
+            play_pyramid();
         else
             std::cout << "Invalid choice.\n";
     }
