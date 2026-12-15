@@ -1,11 +1,12 @@
 #pragma once
+#include"BoardGame_Framework.h"
+#include <iostream>
 #include <vector>
 #include <optional>
 #include <array>
 #include <limits>
 #include <memory>
 #include <string>
-#include"BoardGame_Framework.h"
 class DiamondBoard : public bgf :: Board<char>{
 public:
     DiamondBoard();

@@ -1,5 +1,6 @@
 #pragma once
 #include"BoardGame_Framework.h"
+#include <iostream>
 #include <optional>
 #include <array>
 #include <limits>
