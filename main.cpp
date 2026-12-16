@@ -18,7 +18,10 @@
 #include "FourbyFourUI.h"
 #include "PyramidBoard.h"
 #include "PyramidUI.h"
-
+#include "Diamond_Tic-Tac-Toe.h"
+#include "Misere_Tic-Tac-Toe.h"
+#include "NumericalBoard.h"
+#include "NumericalUI.h"
 void play_four_in_a_row()
 {
     auto board = std::make_shared<FourInARowBoard>();
@@ -91,6 +94,33 @@ void play_pyramid()
     engine.run();
 }
 
+void play_diamond_tic_tac_toe()
+{
+    auto board = std::make_shared<DiamondBoard>();
+    auto ui = std::make_shared<DiamondUI>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
+void play_misere_tic_tac_toe()
+{
+    auto board = std::make_shared<MisereBoard>();
+    auto ui = std::make_shared<MisereUI>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
+void play_numerical_tic_tac_toe()
+{
+    auto board = std::make_shared<Numerical>();
+    auto ui = std::make_shared<NumericalUI>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
 int main()
 {
     while (true)
@@ -104,6 +134,9 @@ int main()
                   << "6. Four-in-a-row\n"
                   << "7. Four-by-Four\n"
                   << "8. Pyramid\n"
+                  << "9. Diamond Tic-Tac-Toe\n"
+                  << "10. Misere Tic-Tac-Toe\n"
+                  << "11. Numerical Tic-Tac-Toe\n"
                   << "0. Exit\n> ";
         int choice;
         if (!(std::cin >> choice))
@@ -133,6 +166,12 @@ int main()
             play_fourbyfour();
         else if (choice == 8)
             play_pyramid();
+        else if (choice == 9)
+            play_diamond_tic_tac_toe();
+        else if (choice == 10)
+            play_misere_tic_tac_toe();
+        else if (choice == 11)
+            play_numerical_tic_tac_toe();
         else
             std::cout << "Invalid choice.\n";
     }
